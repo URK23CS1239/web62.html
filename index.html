@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GST Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calculator-container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      color: white;
+    }
+
+    .calculator-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 24px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #00c9a7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #02b89f;
+      transform: scale(1.03);
+    }
+
+    .result {
+      margin-top: 25px;
+      background-color: rgba(255,255,255,0.2);
+      padding: 15px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .result p {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    ::placeholder {
+      color: #999;
+    }
+
+    @media (max-width: 500px) {
+      .calculator-container {
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator-container">
+    <h2>GST Calculator</h2>
+
+    <label for="amount">Enter Amount (₹)</label>
+    <input type="number" id="amount" placeholder="Enter base amount" min="0">
+
+    <label for="gst">Select GST Percentage</label>
+    <select id="gst">
+      <option value="">-- Select GST --</option>
+      <option value="5">5%</option>
+      <option value="12">12%</option>
+      <option value="18">18%</option>
+      <option value="28">28%</option>
+    </select>
+
+    <button id="calculateBtn">Calculate GST</button>
+
+    <div class="result" id="result">
+      <p id="actualAmount"></p>
+      <p id="gstAmount"></p>
+      <p id="totalAmount"></p>
+    </div>
+  </div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- jQuery Logic -->
+  <script>
+    $(document).ready(function () {
+      function calculateGST() {
+        let amount = parseFloat($('#amount').val());
+        let gstRate = parseFloat($('#gst').val());
+
+        if (!isNaN(amount) && !isNaN(gstRate)) {
+          let gstAmount = (amount * gstRate) / 100;
+          let totalAmount = amount + gstAmount;
+
+          $('#actualAmount').html("🧾 Actual Amount: ₹ " + amount.toFixed(2));
+          $('#gstAmount').html("💰 GST (" + gstRate + "%): ₹ " + gstAmount.toFixed(2));
+          $('#totalAmount').html("🧮 Total Amount: ₹ " + totalAmount.toFixed(2));
+          $('#result').slideDown();
+        } else {
+          $('#result').slideUp();
+        }
+      }
+
+      $('#calculateBtn').click(function () {
+        calculateGST();
+      });
+
+      $('#amount').keyup(function () {
+        calculateGST();
+      });
+
+      $('#gst').change(function () {
+        calculateGST();
+      });
+    });
+  </script>
+
+</body>
+</html>
